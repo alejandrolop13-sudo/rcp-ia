@@ -429,6 +429,9 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
             <b>{s?.depthCm != null ? s.depthCm.toFixed(1) : '–'}</b>
             <span>cm</span>
             <small>Profundidad 5–6 {analyzer.current.scaleSource === 'forearm' && '(aprox.)'}</small>
+            {calibrated && s?.depthCm != null && (
+              <small>Pecho comprimido ≈ {(settings.manikinRefCm - s.depthCm).toFixed(1)} cm del suelo</small>
+            )}
           </div>
           <div className={cls(s?.handsOk)}>
             <b>{s?.handsOk == null ? '–' : s.handsOk ? 'Bien' : 'Mal'}</b>

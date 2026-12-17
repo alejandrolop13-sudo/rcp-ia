@@ -22,7 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   participantId: '',
   group: 'G4 - Videollamada con IA',
   mode: 'compression_only',
-  manikinRefCm: 0,
+  manikinRefCm: 19.5, // Laerdal QCPR del estudio: 19–20 cm del suelo al esternón
   forearmCm: ANALYZER.defaultForearmCm,
   voice: true,
   voiceSource: 'natural',
@@ -36,7 +36,9 @@ export const DEFAULT_SETTINGS: Settings = {
 const KEY = 'rcp-ia.settings.v1';
 export const loadSettings = (): Settings => {
   try {
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}'), participantId: '' };
+    const s = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}'), participantId: '' };
+    if (!s.manikinRefCm) s.manikinRefCm = DEFAULT_SETTINGS.manikinRefCm;
+    return s;
   } catch {
     return DEFAULT_SETTINGS;
   }

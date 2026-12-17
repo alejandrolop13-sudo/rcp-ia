@@ -40,7 +40,7 @@ export function Setup({ initial, onStart, onHistory, onRecorder }: { initial: Se
       <div className="row2">
         <label>
           Altura del torso del maniquí, suelo a esternón (cm)
-          <input type="number" step="0.5" min="0" value={s.manikinRefCm || ''} placeholder="medir con cinta"
+          <input type="number" step="0.5" min="0" value={s.manikinRefCm || ''} placeholder="QCPR: 19,5"
             onChange={(e) => set('manikinRefCm', Number(e.target.value))} />
         </label>
         <label>
