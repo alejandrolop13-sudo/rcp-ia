@@ -72,7 +72,7 @@
   },
   "pause": {
    "file": "pause.mp3",
-   "text": "¡No pares!"
+   "text": "No pares, sigue el ritmo del metrónomo."
   },
   "noTracking": {
    "file": "noTracking.mp3",
@@ -84,11 +84,11 @@
   },
   "slow": {
    "file": "slow.mp3",
-   "text": "Más rápido."
+   "text": "Más rápido, sigue el metrónomo."
   },
   "fast": {
    "file": "fast.mp3",
-   "text": "Más despacio."
+   "text": "Más despacio, sigue el metrónomo."
   },
   "shallow": {
    "file": "shallow.mp3",

@@ -77,17 +77,22 @@ export async function importClips(json: string): Promise<number> {
  * Voz natural incluida en la app: audios pregenerados con un TTS neuronal (scripts/generate-voice.py).
  * Solo se usan los que corresponden al texto actual de cada frase.
  */
-export async function loadBundledVoice(phrases: { id: string; text: string }[]): Promise<Map<string, string>> {
+export async function loadBundledVoice(phrases: { id: string; text: string }[]): Promise<Map<string, Blob>> {
   try {
     const base = `${import.meta.env.BASE_URL}voice/`;
     const r = await fetch(`${base}manifest.json`);
     if (!r.ok) return new Map();
     const m = (await r.json()) as { phrases: Record<string, { file: string; text: string }> };
-    const out = new Map<string, string>();
-    for (const p of phrases) {
-      const e = m.phrases[p.id];
-      if (e && e.text === p.text) out.set(p.id, base + e.file);
-    }
+    // Se descargan todas al empezar para que la operadora conteste sin esperas de red
+    const out = new Map<string, Blob>();
+    await Promise.all(
+      phrases.map(async (p) => {
+        const e = m.phrases[p.id];
+        if (!e || e.text !== p.text) return;
+        const a = await fetch(base + e.file);
+        if (a.ok) out.set(p.id, await a.blob());
+      }),
+    );
     return out;
   } catch {
     return new Map();

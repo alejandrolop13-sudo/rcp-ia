@@ -56,6 +56,13 @@ describe('BlsEngine', () => {
     const u = e.tick(25000, snap({ compressing: false, msSinceLastCompression: 4000, rate: null, depthCm: null }), true, false);
     expect(u[0].key).toBe('pause');
     expect(u[0].urgent).toBe(true);
+    // No se repite enseguida
+    expect(e.tick(29000, snap({ compressing: false, msSinceLastCompression: 8000, rate: null, depthCm: null }), true, false)).toEqual([]);
+    expect(e.tick(38000, snap({ compressing: false, msSinceLastCompression: 17000, rate: null, depthCm: null }), true, false)[0].key).toBe('pause');
+    // Sin ver al reanimador no dice "no pares"
+    const f = new BlsEngine();
+    toCompressions(f);
+    expect(f.tick(25000, snap({ tracking: false, compressing: false, msSinceLastCompression: null }), true, false)[0].key).toBe('noTracking');
   });
 
   it('felicita cuando la calidad es buena', () => {

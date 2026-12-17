@@ -112,7 +112,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
     v.onSpeakEnd = () => {
       setSpeaking(false);
       // Pequeña espera para que el altavoz termine antes de abrir el micrófono
-      setTimeout(() => !v.isSpeaking && listener.current.resume(), 250);
+      setTimeout(() => !v.isSpeaking && listener.current.resume(), 80);
     };
 
     (async () => {
@@ -500,6 +500,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
         </div>
 
         <footer className="status">
+          <span>Reanimador detectado: {s?.tracking ? 'sí' : 'no'}</span>
           <span>Escala: {analyzer.current.scaleSource === 'manikin' ? 'maniquí' : 'antebrazo'}</span>
           <span>Verificador: {verifierState === 'on' ? 'activo' : verifierState === 'off' ? 'apagado' : 'no disponible'}</span>
           {heard && <span>Oído: “{heard}”</span>}

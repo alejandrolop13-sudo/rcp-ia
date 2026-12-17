@@ -12,8 +12,8 @@ export class PoseTracker {
     const standalone = import.meta.env.VITE_STANDALONE === '1';
     const wasmPath = standalone ? `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${__MEDIAPIPE_VERSION__}/wasm` : `${base}mediapipe/wasm`;
     const modelPath = standalone
-      ? 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task'
-      : `${base}models/pose_landmarker_full.task`;
+      ? 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task'
+      : `${base}models/pose_landmarker_lite.task`;
     const fileset = await FilesetResolver.forVisionTasks(wasmPath);
     const opts = (delegate: 'GPU' | 'CPU') => ({
       baseOptions: { modelAssetPath: modelPath, delegate },

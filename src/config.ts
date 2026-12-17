@@ -24,7 +24,7 @@ export const ANALYZER = {
   /** Longitud media codo-muñeca de un adulto, usada como regla para estimar profundidad (cm). */
   defaultForearmCm: 26,
   /** Visibilidad mínima de un punto de MediaPipe para usarlo. */
-  minVisibility: 0.5,
+  minVisibility: 0.3, // con las manos juntas sobre el pecho las muñecas se ven peor
   /** Ángulo mínimo del codo para considerar los brazos rectos (grados). */
   minElbowAngle: 155,
   /** Distancia máxima muñecas-centro del pecho, en antebrazos (≈ 12 cm). */
@@ -48,6 +48,8 @@ export const GUIDANCE = {
   sameCorrectionIntervalMs: 15000,
   /** Refuerzo positivo cuando todo va bien (ms). */
   praiseIntervalMs: 30000,
+  /** Repetición mínima del aviso de pausa (ms): avisa una vez y deja trabajar al metrónomo. */
+  pauseRepeatMs: 12000,
   /** Re-pregunta si no hay respuesta en una fase de valoración (ms). */
   repromptMs: 15000,
   metronomeBpm: 110,

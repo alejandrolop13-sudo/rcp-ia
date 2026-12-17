@@ -89,11 +89,11 @@ const SAY = {
 };
 
 const CORRECTIONS = {
-  pause: { text: '¡No pares!', mood: 'urgent' as Mood, urgent: true },
+  pause: { text: 'No pares, sigue el ritmo del metrónomo.', mood: 'urgent' as Mood, urgent: true },
   noTracking: { text: 'No te veo. Ponte de lado a la cámara.', mood: 'concerned' as Mood },
   hands: { text: 'Manos en el centro del pecho.', mood: 'concerned' as Mood },
-  slow: { text: 'Más rápido.', mood: 'concerned' as Mood },
-  fast: { text: 'Más despacio.', mood: 'concerned' as Mood },
+  slow: { text: 'Más rápido, sigue el metrónomo.', mood: 'concerned' as Mood },
+  fast: { text: 'Más despacio, sigue el metrónomo.', mood: 'concerned' as Mood },
   shallow: { text: 'Más fuerte.', mood: 'concerned' as Mood },
   deep: { text: 'Menos fuerte.', mood: 'concerned' as Mood },
   arms: { text: 'Brazos rectos.', mood: 'concerned' as Mood },
@@ -362,8 +362,8 @@ export class BlsEngine {
     const since = t - this.lastCorrection;
     if (issue) {
       const sameSince = t - (this.lastByKey.get(issue) ?? -Infinity);
-      const minGap = issue === 'pause' ? 3000 : GUIDANCE.correctionIntervalMs;
-      if (since >= minGap && sameSince >= (issue === 'pause' ? 3000 : GUIDANCE.sameCorrectionIntervalMs)) {
+      const sameGap = issue === 'pause' ? GUIDANCE.pauseRepeatMs : GUIDANCE.sameCorrectionIntervalMs;
+      if (since >= GUIDANCE.correctionIntervalMs && sameSince >= sameGap) {
         this.lastCorrection = t;
         this.lastByKey.set(issue, t);
         const c = CORRECTIONS[issue];
@@ -383,8 +383,9 @@ export class BlsEngine {
   /** Prioridad: pausas > seguimiento > manos > frecuencia > profundidad > brazos > hombros > descompresión. */
   private detectIssue(t: number, s: CprSnapshot): CorrectionKey | null {
     const startedFor = t - this.compressionStart;
+    // Si no se ve al reanimador no se puede saber si para: se pide que se coloque, no "no pares"
+    if (!s.tracking) return startedFor > 6000 ? 'noTracking' : null;
     if (startedFor > 8000 && (s.msSinceLastCompression == null || s.msSinceLastCompression > CPR_TARGETS.pauseMs)) return 'pause';
-    if (!s.tracking) return startedFor > 4000 ? 'noTracking' : null;
     if (!s.compressing) return null;
     if (s.handsOk === false) return 'hands';
     if (s.rate != null && s.rate < CPR_TARGETS.rateMin) return 'slow';
