@@ -4,6 +4,8 @@ Prototipo para **entorno de simulación con maniquí** (Laerdal QCPR). No es un 
 
 Una operadora virtual atiende la "videollamada": ve al reanimador por la cámara del móvil, le guía por voz según el algoritmo de Soporte Vital Básico (ERC 2025) y corrige la calidad de las compresiones en tiempo real. Cada sesión genera un registro exportable para la investigación.
 
+**Abrir la app:** https://alejandrolop13-sudo.github.io/rcp-ia/ (móvil u ordenador, sin instalar nada). Cada cambio en `main` se publica solo.
+
 ## Qué hace
 
 | Fase | Qué dice la operadora | Qué analiza la IA |
