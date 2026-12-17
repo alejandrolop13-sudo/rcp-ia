@@ -67,41 +67,38 @@ export const PHASE_LABEL: Record<Phase, string> = {
   ended: 'Fin',
 };
 
+// Frases cortas y directas, como un operador real. Cada pregunta se repite como mucho una vez.
 const SAY = {
-  responsiveness:
-    'Emergencias, le atiendo. Vamos a ver si está consciente. Si la zona es segura, arrodíllate a su lado, sacúdele los hombros y pregúntale en voz alta: ¿se encuentra bien? ¿Responde?',
-  responsivenessDemo: 'Tócale los hombros con firmeza y háblale fuerte. Necesito ver que lo compruebas.',
-  airway:
-    'No responde. Ahora vamos a abrirle la vía aérea para ver si respira. Pon una mano en su frente y dos dedos de la otra mano debajo de la barbilla. Empuja suavemente la frente hacia atrás y levanta la barbilla.',
-  breathingCheck:
-    'Manteniendo la cabeza así, acerca tu oreja a su boca mirando hacia su pecho. Mira si el pecho sube, escucha y siente si sale aire, durante diez segundos como máximo. ¿Respira con normalidad?',
-  airwayDemo: 'Recuerda: una mano en la frente, dos dedos bajo la barbilla, cabeza hacia atrás. Y acerca tu oreja a su boca mirando al pecho.',
-  airwayTimeout: '¿Respira con normalidad? Si no estás seguro, o solo da bocanadas, actúa como si no respirase.',
-  callAndStart:
-    'No respira con normalidad: está en parada. Yo ya estoy avisando a la ambulancia. Si hay alguien más, que busque un desfibrilador. Vamos a empezar las compresiones.',
-  hands: 'Pon el talón de una mano en el centro del pecho, la otra mano encima, entrelaza los dedos. Brazos rectos y hombros encima de las manos. Empuja fuerte y rápido, al ritmo que oyes.',
-  ventilations: 'Ahora dale dos ventilaciones: inclina la cabeza, tapa la nariz y sopla hasta que veas subir el pecho. Luego vuelve a comprimir.',
-  responsive:
-    'Si responde, déjale en la posición en que está si no corre peligro, averigua qué le pasa y vuelve a valorarle con frecuencia. La ayuda está en camino.',
-  breathing:
-    'Si respira con normalidad, colócale de lado en posición lateral de seguridad y comprueba que sigue respirando. Si deja de respirar normal, avísame enseguida.',
-  aed: 'Enciende el desfibrilador y sigue sus instrucciones. Coloca los parches en el pecho desnudo. Cuando analice o vaya a descargar, que nadie toque a la víctima.',
-  aedDone: 'Continúa con las compresiones inmediatamente.',
-  switch: 'Si hay otra persona, cambiad de reanimador ahora, sin dejar de comprimir más de unos segundos.',
-  end: 'Fin de la simulación. Lo has hecho muy bien. Gracias.',
+  responsiveness: 'Emergencias. Tócale los hombros y háblale fuerte. ¿Responde?',
+  responsivenessDemo: 'Tócale los hombros con fuerza.',
+  airway: 'Mano en la frente, dos dedos en la barbilla. Inclina la cabeza hacia atrás.',
+  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho. ¿Respira normal?',
+  airwayDemo: 'Inclina más la cabeza hacia atrás.',
+  airwayTimeout: '¿Respira normal? Si dudas, di no.',
+  callAndStart: 'Está en parada. La ambulancia va en camino. Empieza las compresiones.',
+  hands: 'Manos en el centro del pecho, brazos rectos. Empuja fuerte y rápido, al ritmo del pitido.',
+  ventilations: 'Dos ventilaciones. Luego sigue comprimiendo.',
+  responsive: 'Bien. La ayuda va en camino. Quédate a su lado y vigílale.',
+  breathing: 'Ponle de lado y vigila que siga respirando. Si deja de respirar, avísame.',
+  aed: 'Enciende el desfibrilador y sigue sus instrucciones. Que nadie le toque durante la descarga.',
+  aedDone: 'Sigue comprimiendo.',
+  backToCompressions: 'Vuelve a las compresiones.',
+  reprompt: '¿Responde, sí o no?',
+  switch: 'Si hay alguien más, cambiad de reanimador.',
+  end: 'Fin de la simulación. Gracias.',
 };
 
 const CORRECTIONS = {
-  pause: { text: '¡No pares! Sigue comprimiendo.', mood: 'urgent' as Mood, urgent: true },
-  noTracking: { text: 'No te veo bien. Colócate de lado a la cámara, con los brazos visibles.', mood: 'concerned' as Mood },
-  hands: { text: 'Coloca las manos en el centro del pecho.', mood: 'concerned' as Mood },
+  pause: { text: '¡No pares!', mood: 'urgent' as Mood, urgent: true },
+  noTracking: { text: 'No te veo. Ponte de lado a la cámara.', mood: 'concerned' as Mood },
+  hands: { text: 'Manos en el centro del pecho.', mood: 'concerned' as Mood },
   slow: { text: 'Más rápido.', mood: 'concerned' as Mood },
-  fast: { text: 'Un poco más despacio, sigue el ritmo.', mood: 'concerned' as Mood },
-  shallow: { text: 'Más fuerte. Hunde el pecho unos cinco centímetros.', mood: 'concerned' as Mood },
-  deep: { text: 'Un poco menos fuerte.', mood: 'concerned' as Mood },
-  arms: { text: 'Brazos rectos, bloquea los codos.', mood: 'concerned' as Mood },
-  shoulders: { text: 'Ponte encima, con los hombros sobre las manos.', mood: 'concerned' as Mood },
-  recoil: { text: 'Deja que el pecho suba del todo entre compresiones.', mood: 'concerned' as Mood },
+  fast: { text: 'Más despacio.', mood: 'concerned' as Mood },
+  shallow: { text: 'Más fuerte.', mood: 'concerned' as Mood },
+  deep: { text: 'Menos fuerte.', mood: 'concerned' as Mood },
+  arms: { text: 'Brazos rectos.', mood: 'concerned' as Mood },
+  shoulders: { text: 'Hombros encima de las manos.', mood: 'concerned' as Mood },
+  recoil: { text: 'Deja subir el pecho del todo.', mood: 'concerned' as Mood },
 };
 export type CorrectionKey = keyof typeof CORRECTIONS;
 
@@ -118,7 +115,20 @@ export const CORRECTION_LABEL: Record<CorrectionKey, string> = {
   recoil: 'Descompresión incompleta',
 };
 
-const PRAISE = ['Muy bien, sigue así.', 'Perfecto, mantén ese ritmo.', 'Lo estás haciendo muy bien, no pares.', 'Bien, buena profundidad.'];
+const PRAISE = ['Muy bien, sigue así.', 'Perfecto.', 'Muy bien, no pares.'];
+
+/** Catálogo de todas las frases de la operadora: id (= nombre del audio grabado) y texto. */
+const SAY_IDS: Record<string, keyof typeof SAY> = {
+  responsiveness: 'responsiveness', reprompt: 'reprompt', responsiveness_demo: 'responsivenessDemo', airway: 'airway',
+  breathing_check: 'breathingCheck', airway_demo: 'airwayDemo', airway_timeout: 'airwayTimeout', call: 'callAndStart',
+  hands_intro: 'hands', ventilations: 'ventilations', resume_vent: 'backToCompressions', responsive: 'responsive',
+  breathing: 'breathing', aed: 'aed', resume: 'aedDone', switch: 'switch', end: 'end',
+};
+export const PHRASES: { id: string; text: string }[] = [
+  ...Object.entries(SAY_IDS).map(([id, k]) => ({ id, text: SAY[k] })),
+  ...Object.entries(CORRECTIONS).map(([id, c]) => ({ id, text: c.text })),
+  ...PRAISE.map((text, i) => ({ id: `praise_${i}`, text })),
+];
 
 export class BlsEngine {
   phase: Phase = 'framing';
@@ -135,6 +145,8 @@ export class BlsEngine {
   private observed: Required<Observation> = { stimulating: false, headTilt: false, lookListenFeel: false };
   private demoPrompted = false;
   private verifierUsed = false;
+  /** Veces que se ha repetido la pregunta sin respuesta en la fase actual. */
+  private noAnswerCount = 0;
   readonly events: EngineEvent[] = [];
   /** Corrección activa (para la interfaz). */
   currentIssue: CorrectionKey | null = null;
@@ -156,6 +168,7 @@ export class BlsEngine {
     this.phaseStart = t;
     this.lastPrompt = t;
     this.demoPrompted = false;
+    this.noAnswerCount = 0;
     this.currentIssue = null;
   }
 
@@ -168,7 +181,7 @@ export class BlsEngine {
   }
 
   /** Respuesta del reanimador (voz o botón). */
-  answer(a: Answer, t: number, source: 'voice' | 'button' = 'button'): Utterance[] {
+  answer(a: Answer, t: number, source: 'voice' | 'button' | 'auto' = 'button'): Utterance[] {
     this.log(t, 'answer', { answer: a, source, phase: this.phase });
     if (a === 'end') {
       this.enter('ended', t);
@@ -263,8 +276,10 @@ export class BlsEngine {
   }
 
   /** Se llama en cada fotograma. Devuelve lo que hay que decir ahora. */
-  tick(t: number, s: CprSnapshot | null, framingReady: boolean, verifierActive: boolean): Utterance[] {
+  tick(t: number, s: CprSnapshot | null, framingReady: boolean, verifierActive: boolean, speaking = false): Utterance[] {
     if (verifierActive) this.verifierUsed = true;
+    // Mientras la operadora habla no corre la espera de respuesta
+    if (speaking && (this.phase === 'responsiveness' || this.phase === 'airway_breathing')) this.lastPrompt = t;
     const inPhase = t - this.phaseStart;
     const sincePrompt = t - this.lastPrompt;
     switch (this.phase) {
@@ -284,20 +299,25 @@ export class BlsEngine {
         const isResp = this.phase === 'responsiveness';
         const done = isResp ? this.observed.stimulating : this.observed.headTilt || this.observed.lookListenFeel;
         // Margen para que la operadora termine de dar las instrucciones antes de evaluar
-        const instrMs = isResp ? 6000 : 15000;
+        const instrMs = isResp ? 4000 : 8000;
         if (verifierActive && !done && !this.demoPrompted && inPhase > instrMs + 4000) {
           this.demoPrompted = true;
           this.lastPrompt = t;
           this.log(t, 'assessment_prompt', { phase: this.phase });
-          return [{ text: isResp ? SAY.responsivenessDemo : SAY.airwayDemo, mood: 'concerned', key: 'assessment_demo' }];
+          return [isResp ? { text: SAY.responsivenessDemo, mood: 'concerned', key: 'responsiveness_demo' } : { text: SAY.airwayDemo, mood: 'concerned', key: 'airway_demo' }];
         }
-        if (!isResp && inPhase > instrMs + CPR_TARGETS.breathingCheckMs && sincePrompt > 4000) {
+        // Sin respuesta hablada: se repite la pregunta y, si sigue sin respuesta, se actúa (ERC: ante la duda, RCP)
+        const wait = isResp ? GUIDANCE.repromptMs : CPR_TARGETS.breathingCheckMs + 4000;
+        if (sincePrompt > wait) {
           this.lastPrompt = t;
-          return [{ text: SAY.airwayTimeout, mood: 'concerned', key: 'airway_timeout' }];
-        }
-        if (isResp && sincePrompt > GUIDANCE.repromptMs) {
-          this.lastPrompt = t;
-          return [{ text: '¿Responde? Dime "responde" o "no responde".', mood: 'neutral', key: 'reprompt' }];
+          this.noAnswerCount++;
+          if (this.noAnswerCount > 1) {
+            this.log(t, 'no_answer_assumed', { phase: this.phase });
+            return isResp ? this.answer('no_response', t, 'auto') : this.answer('not_breathing', t, 'auto');
+          }
+          return isResp
+            ? [{ text: SAY.reprompt, mood: 'neutral', key: 'reprompt' }]
+            : [{ text: SAY.airwayTimeout, mood: 'concerned', key: 'airway_timeout' }];
         }
         return [];
       }
@@ -312,7 +332,7 @@ export class BlsEngine {
         }
         if (inPhase > 10000 && sincePrompt > 6000) {
           this.lastPrompt = t;
-          return [{ text: 'Vuelve a las compresiones.', mood: 'urgent', key: 'resume', urgent: true }];
+          return [{ text: SAY.backToCompressions, mood: 'urgent', key: 'resume_vent', urgent: true }];
         }
         return [];
       default:
@@ -353,9 +373,9 @@ export class BlsEngine {
     } else if (s.compressing && t - this.lastPraise > GUIDANCE.praiseIntervalMs && since > GUIDANCE.correctionIntervalMs) {
       this.lastPraise = t;
       this.lastCorrection = t;
-      const text = PRAISE[this.praiseIdx++ % PRAISE.length];
+      const i = this.praiseIdx++ % PRAISE.length;
       this.log(t, 'praise');
-      out.push({ text, mood: 'happy', key: 'praise' });
+      out.push({ text: PRAISE[i], mood: 'happy', key: `praise_${i}` });
     }
     return out;
   }
@@ -378,33 +398,40 @@ export class BlsEngine {
   }
 }
 
-/** Interpreta lo que dice el reanimador según la fase. */
+/** Interpreta lo que dice el reanimador según la fase (respuestas libres o sí/no a la pregunta en curso). */
 export function parseSpeech(text: string, phase: Phase): Answer | null {
-  const s = text
+  const s = ' ' + text
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-  const has = (...w: string[]) => w.some((x) => s.includes(x));
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9ñ ]/g, ' ')
+    .replace(/\s+/g, ' ') + ' ';
+  const has = (...w: string[]) => w.some((x) => s.includes(` ${x} `) || s.includes(` ${x}`));
+  const word = (w: string) => s.includes(` ${w} `);
+  const yes = word('si') || has('vale', 'claro', 'afirmativo', 'correcto');
+  const no = word('no') || has('nada', 'negativo');
   if (has('terminar simulacion', 'fin de la simulacion')) return 'end';
-  if (has('desfibrilador') || /\bdea\b/.test(s)) return 'aed_arrived';
+  if (has('desfibrilador') || word('dea')) {
+    if (phase === 'compressions' || phase === 'ventilations') return 'aed_arrived';
+  }
   switch (phase) {
-    case 'framing':
-      if (has('listo', 'ya esta', 'preparado')) return 'framing_ok';
-      return null;
     case 'responsiveness':
-      if (has('no responde', 'no contesta', 'no reacciona', 'no se mueve', 'nada', 'inconsciente')) return 'no_response';
-      if (has('responde', 'contesta', 'se mueve', 'habla', 'consciente')) return 'responds';
+      if (has('no responde', 'no contesta', 'no reacciona', 'no se mueve', 'no habla', 'inconsciente', 'no esta consciente')) return 'no_response';
+      if (has('responde', 'contesta', 'se mueve', 'habla', 'consciente', 'abre los ojos')) return 'responds';
+      if (no) return 'no_response';
+      if (yes) return 'responds';
       return null;
     case 'airway_breathing':
     case 'breathing_end':
-      if (has('no respira', 'respira mal', 'boquea', 'bocanadas', 'ronca', 'no se', 'no estoy seguro')) return 'not_breathing';
-      if (phase === 'airway_breathing' && has('respira')) return 'breathing_normal';
+      if (has('no respira', 'respira mal', 'boquea', 'bocanada', 'ronca', 'no se', 'no lo se', 'no estoy seguro', 'ha dejado de respirar', 'dejado de respirar')) return 'not_breathing';
+      if (no) return 'not_breathing';
+      if (phase === 'airway_breathing' && (has('respira') || yes)) return 'breathing_normal';
       return null;
     case 'ventilations':
-      if (has('hecho', 'ya', 'listo')) return 'ventilations_done';
+      if (has('hecho', 'ya esta', 'listo', 'ya ') || yes) return 'ventilations_done';
       return null;
     case 'aed':
-      if (has('descarga', 'hecho', 'continuar', 'sigo', 'reanudar', 'comprimir')) return 'aed_done';
+      if (has('descarga', 'hecho', 'continuar', 'continue', 'sigo', 'seguir', 'reanudar', 'comprimir', 'compresiones', 'ya esta')) return 'aed_done';
       return null;
     default:
       return null;

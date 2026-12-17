@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadClips } from '../audio/clips';
 import { Listener } from '../audio/listener';
 import { Metronome } from '../audio/metronome';
 import { Voice } from '../audio/voice';
@@ -50,6 +51,8 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
   const [verifierState, setVerifierState] = useState<'off' | 'on' | 'unavailable'>(settings.verifier ? 'unavailable' : 'off');
   const [observed, setObserved] = useState(engine.current.observations);
   const [elapsed, setElapsed] = useState(0);
+  const [showBackup, setShowBackup] = useState(false);
+  const [listening, setListening] = useState(false);
   const toolRef = useRef<Tool>('none');
   toolRef.current = tool;
 
@@ -109,6 +112,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           video: { facingMode: settings.facing, width: { ideal: 1280 }, height: { ideal: 720 } },
           audio: false,
         });
+        v.setClips(await loadClips());
         const video = videoRef.current!;
         video.srcObject = stream;
         await video.play();
@@ -144,12 +148,15 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
         say(engine.current.start(0));
         if (settings.listen && Listener.supported) {
           listener.current.onText = (text) => {
+            // Se ignora lo que se oye mientras habla la operadora (eco de su propia voz)
+            if (v.isSpeaking || performance.now() - v.lastEnd < 500) return;
             setHeard(text);
             const a = parseSpeech(text, engine.current.phase);
             engine.current.events.push({ t: now(), type: 'heard', data: { text, parsed: a } });
             if (a) answer(a, 'voice');
           };
           listener.current.start();
+          setListening(true);
         }
         setStatus('ready');
         raf = requestAnimationFrame(loop);
@@ -175,7 +182,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
       const eng = engine.current;
       const framingReady =
         trackingSince.current != null && t - trackingSince.current > 1500 && an.pxPerCm != null && an.chestMarker != null;
-      say(eng.tick(t, s, framingReady, verifier.current.available === true));
+      say(eng.tick(t, s, framingReady, verifier.current.available === true, voice.current.isSpeaking));
 
       // Metrónomo solo durante las compresiones
       if (settings.metronome) {
@@ -422,24 +429,28 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           </div>
         </div>
 
+        {phase !== 'framing' && listening && (
+          <div className={speaking ? 'mic' : 'mic on'}>{speaking ? 'La operadora habla…' : 'Escuchando: responde en voz alta'}</div>
+        )}
+
         <div className="answers">
           {phase === 'framing' && <button onClick={() => answer('framing_ok')}>Empezar llamada</button>}
-          {phase === 'responsiveness' && (
+          {showBackup && phase === 'responsiveness' && (
             <>
               <button onClick={() => answer('no_response')}>No responde</button>
               <button className="sec" onClick={() => answer('responds')}>Responde</button>
             </>
           )}
-          {phase === 'airway_breathing' && (
+          {showBackup && phase === 'airway_breathing' && (
             <>
               <button onClick={() => answer('not_breathing')}>No respira / no sé</button>
               <button className="sec" onClick={() => answer('breathing_normal')}>Respira normal</button>
             </>
           )}
-          {phase === 'breathing_end' && <button onClick={() => answer('not_breathing')}>Ha dejado de respirar</button>}
-          {(phase === 'compressions' || phase === 'ventilations') && <button className="sec" onClick={() => answer('aed_arrived')}>Ha llegado el DEA</button>}
-          {phase === 'ventilations' && <button onClick={() => answer('ventilations_done')}>Ventilaciones hechas</button>}
-          {phase === 'aed' && <button onClick={() => answer('aed_done')}>Seguir con compresiones</button>}
+          {showBackup && phase === 'breathing_end' && <button onClick={() => answer('not_breathing')}>Ha dejado de respirar</button>}
+          {showBackup && (phase === 'compressions' || phase === 'ventilations') && <button className="sec" onClick={() => answer('aed_arrived')}>Ha llegado el DEA</button>}
+          {showBackup && phase === 'ventilations' && <button onClick={() => answer('ventilations_done')}>Ventilaciones hechas</button>}
+          {showBackup && phase === 'aed' && <button onClick={() => answer('aed_done')}>Seguir con compresiones</button>}
           <button className="end" onClick={() => answer('end')}>Terminar</button>
         </div>
 
@@ -447,6 +458,10 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           <span>Escala: {analyzer.current.scaleSource === 'manikin' ? 'maniquí' : 'antebrazo'}</span>
           <span>Verificador: {verifierState === 'on' ? 'activo' : verifierState === 'off' ? 'apagado' : 'no disponible'}</span>
           {heard && <span>Oído: “{heard}”</span>}
+          <span>Voz: {voice.current.recordedCount ? `grabada (${voice.current.recordedCount} frases)` : voice.current.voiceName ?? 'del dispositivo'}</span>
+          <button className="link small" onClick={() => setShowBackup((x) => !x)}>
+            {showBackup ? 'Ocultar botones de respaldo' : 'Botones de respaldo (investigador)'}
+          </button>
         </footer>
       </aside>
     </div>

@@ -43,13 +43,13 @@ export const ANALYZER = {
 
 export const GUIDANCE = {
   /** Tiempo mínimo entre dos correcciones habladas (ms). */
-  correctionIntervalMs: 5000,
+  correctionIntervalMs: 6000,
   /** Repetición mínima de la misma corrección (ms). */
-  sameCorrectionIntervalMs: 10000,
+  sameCorrectionIntervalMs: 15000,
   /** Refuerzo positivo cuando todo va bien (ms). */
-  praiseIntervalMs: 20000,
+  praiseIntervalMs: 30000,
   /** Re-pregunta si no hay respuesta en una fase de valoración (ms). */
-  repromptMs: 12000,
+  repromptMs: 15000,
   metronomeBpm: 110,
 };
 

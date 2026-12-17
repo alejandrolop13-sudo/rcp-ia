@@ -20,8 +20,8 @@ describe('BlsEngine', () => {
     expect(e.start(0)).toEqual([]);
     const u = e.answer('framing_ok', 1000);
     expect(e.phase).toBe('responsiveness');
-    expect(u[0].text).toMatch(/consciente/);
-    expect(e.answer('no_response', 3000)[0].text).toMatch(/respira/);
+    expect(u[0].text).toMatch(/Responde/);
+    expect(e.answer('no_response', 3000).map((x) => x.text).join(' ')).toMatch(/Respira/);
   });
 
   it('sigue la secuencia SVB hasta las compresiones', () => {
@@ -62,7 +62,7 @@ describe('BlsEngine', () => {
     const e = new BlsEngine();
     toCompressions(e);
     const u = e.tick(40000, snap({ compressionCount: 40 }), true, false);
-    expect(u[0].key).toBe('praise');
+    expect(u[0].key).toMatch(/^praise/);
   });
 
   it('pide ventilaciones cada 30 compresiones en modo 30:2', () => {
@@ -76,12 +76,27 @@ describe('BlsEngine', () => {
   it('insiste en la valoración si el verificador no la ve', () => {
     const e = new BlsEngine();
     e.start(0); e.answer('framing_ok', 1);
-    const u = e.tick(12000, null, true, true);
-    expect(u[0].key).toBe('assessment_demo');
+    const u = e.tick(9000, null, true, true);
+    expect(u[0].key).toBe('responsiveness_demo');
     e.observe({ stimulating: true }, 9500);
     e.answer('no_response', 10000);
     const a = e.events.find((x) => x.type === 'assessment');
     expect(a?.data?.observed).toBe(true);
+  });
+});
+
+describe('sin botones', () => {
+  it('no cuenta la espera mientras la operadora habla y actúa si nadie contesta', () => {
+    const e = new BlsEngine();
+    e.start(0); e.answer('framing_ok', 0);
+    expect(e.tick(30000, null, true, false, true)).toEqual([]); // hablando
+    let t = 30000;
+    for (let i = 0; i < 1; i++) { t += 16000; expect(e.tick(t, null, true, false)[0].key).toBe('reprompt'); }
+    t += 16000;
+    const u = e.tick(t, null, true, false);
+    expect(e.phase).toBe('airway_breathing');
+    expect(u[0].key).toBe('airway');
+    expect(e.events.some((x) => x.type === 'no_answer_assumed')).toBe(true);
   });
 });
 
@@ -94,5 +109,23 @@ describe('parseSpeech', () => {
     expect(parseSpeech('no sé', 'airway_breathing')).toBe('not_breathing');
     expect(parseSpeech('ha llegado el DEA', 'compressions')).toBe('aed_arrived');
     expect(parseSpeech('buena idea', 'compressions')).toBe(null);
+    expect(parseSpeech('No', 'responsiveness')).toBe('no_response');
+    expect(parseSpeech('sí', 'responsiveness')).toBe('responds');
+    expect(parseSpeech('no.', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('Sí, sí respira', 'airway_breathing')).toBe('breathing_normal');
+    expect(parseSpeech('nada, no hace nada', 'responsiveness')).toBe('no_response');
+    expect(parseSpeech('ya está el desfibrilador', 'compressions')).toBe('aed_arrived');
+  });
+});
+
+describe('catálogo de frases', () => {
+  it('todas las frases que dice el motor están en el catálogo con id único', async () => {
+    const { PHRASES } = await import('./blsEngine');
+    const ids = PHRASES.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const e = new BlsEngine('cpr_30_2');
+    const said = [...e.answer('framing_ok', 0)];
+    said.push(...e.answer('no_response', 1), ...e.answer('not_breathing', 2));
+    for (const u of said) expect(PHRASES.find((p) => p.id === u.key)?.text).toBe(u.text);
   });
 });

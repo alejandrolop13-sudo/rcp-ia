@@ -14,15 +14,32 @@ export class Voice {
   onSpeakEnd?: () => void;
   /** Nivel de "boca" 0..1 para animar el avatar. */
   mouth = 0;
+  /** Fin de la última frase (ms, performance.now) para ignorar el eco en el reconocimiento de voz. */
+  lastEnd = 0;
+  private clips = new Map<string, string>(); // id → URL del audio grabado
+  private audio: HTMLAudioElement | null = null;
+
+  setClips(clips: Map<string, Blob>) {
+    for (const url of this.clips.values()) URL.revokeObjectURL(url);
+    this.clips = new Map([...clips].map(([id, b]) => [id, URL.createObjectURL(b)]));
+  }
+
+  get recordedCount() {
+    return this.clips.size;
+  }
 
   constructor() {
+    // Se prefieren las voces neuronales del sistema (Edge "Natural", Google, Apple mejoradas)
     const pick = () => {
-      const vs = speechSynthesis.getVoices();
-      this.voice =
-        vs.find((v) => v.lang === 'es-ES' && /female|mujer|monica|helena|elvira|lucia|google/i.test(v.name)) ??
-        vs.find((v) => v.lang === 'es-ES') ??
-        vs.find((v) => v.lang.startsWith('es')) ??
-        null;
+      const vs = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es'));
+      const score = (v: SpeechSynthesisVoice) =>
+        (/natural|neural|online/i.test(v.name) ? 100 : 0) +
+        (/premium|enhanced|mejorad/i.test(v.name) ? 60 : 0) +
+        (/google/i.test(v.name) ? 40 : 0) +
+        (v.lang === 'es-ES' ? 20 : 0) +
+        (/elvira|ximena|helena|lucia|monica|paulina|marisol|female|mujer/i.test(v.name) ? 10 : 0) +
+        (v.localService ? 0 : 5);
+      this.voice = vs.sort((a, b) => score(b) - score(a))[0] ?? null;
     };
     if (typeof speechSynthesis !== 'undefined') {
       pick();
@@ -38,8 +55,7 @@ export class Voice {
     for (const u of list) {
       if (u.urgent) {
         this.queue = [u];
-        if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-        this.speaking = false;
+        this.cancelCurrent();
       } else {
         // Las correcciones se sustituyen entre sí: solo vale la última
         if (u.key !== 'praise' && this.queue.length > 1) this.queue = this.queue.filter((q) => !isCorrection(q.key));
@@ -49,10 +65,31 @@ export class Voice {
     this.next();
   }
 
+  private cancelCurrent() {
+    if (this.audio) {
+      this.audio.onended = null;
+      this.audio.pause();
+      this.audio = null;
+    }
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    this.speaking = false;
+  }
+
   private next() {
     if (this.speaking || !this.queue.length) return;
     const u = this.queue.shift()!;
     this.onSpeakStart?.(u);
+    const clip = this.clips.get(u.key);
+    if (this.enabled && clip) {
+      // Grabación con voz humana
+      const a = new Audio(clip);
+      this.audio = a;
+      this.speaking = true;
+      a.onended = () => this.finish();
+      a.onerror = () => this.finish();
+      a.play().catch(() => this.finish());
+      return;
+    }
     if (!this.enabled || typeof speechSynthesis === 'undefined') {
       // Sin voz: se muestra el texto el tiempo aproximado de lectura
       this.speaking = true;
@@ -62,7 +99,8 @@ export class Voice {
     const ut = new SpeechSynthesisUtterance(u.text);
     ut.lang = 'es-ES';
     if (this.voice) ut.voice = this.voice;
-    ut.rate = u.urgent ? 1.15 : 1.05;
+    ut.rate = u.urgent ? 1.1 : 1.0;
+    ut.pitch = 1.0;
     ut.onboundary = () => {
       this.mouth = 1;
     };
@@ -73,6 +111,8 @@ export class Voice {
   }
 
   private finish() {
+    this.audio = null;
+    this.lastEnd = performance.now();
     this.speaking = false;
     this.mouth = 0;
     this.onSpeakEnd?.();
@@ -81,12 +121,17 @@ export class Voice {
 
   stop() {
     this.queue = [];
-    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-    this.speaking = false;
+    this.cancelCurrent();
+  }
+
+  /** Nombre de la voz sintética elegida (para mostrarlo en la configuración). */
+  get voiceName() {
+    return this.voice?.name ?? null;
   }
 }
 
 const CORRECTION_KEYS = new Set(['hands', 'slow', 'fast', 'shallow', 'deep', 'arms', 'shoulders', 'recoil', 'noTracking']);
+
 const isCorrection = (k: string) => CORRECTION_KEYS.has(k);
 
 export type { Mood };

@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { loadClips } from '../audio/clips';
+import { PHRASES } from '../cpr/blsEngine';
 import { Listener } from '../audio/listener';
 import type { Settings } from '../settings';
 import { loadSessions } from '../log/sessionLog';
 
-export function Setup({ initial, onStart, onHistory }: { initial: Settings; onStart: (s: Settings) => void; onHistory: () => void }) {
+export function Setup({ initial, onStart, onHistory, onRecorder }: { initial: Settings; onStart: (s: Settings) => void; onHistory: () => void; onRecorder: () => void }) {
+  const [recorded, setRecorded] = useState(0);
+  useEffect(() => void loadClips().then((c) => setRecorded(c.size)), []);
   const [s, setS] = useState(initial);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setS((p) => ({ ...p, [k]: v }));
   const nSessions = loadSessions().length;
@@ -55,6 +59,7 @@ export function Setup({ initial, onStart, onHistory }: { initial: Settings; onSt
         <legend>Asistente</legend>
         <label className="chk"><input type="checkbox" checked={s.voice} onChange={(e) => set('voice', e.target.checked)} /> Voz de la operadora</label>
         <label className="chk"><input type="checkbox" checked={s.metronome} onChange={(e) => set('metronome', e.target.checked)} /> Metrónomo a 110/min</label>
+        {!Listener.supported && <p className="warn">Este navegador no entiende la voz. Usa Chrome (Android u ordenador) o Safari con Siri activado.</p>}
         <label className="chk">
           <input type="checkbox" checked={s.listen} disabled={!Listener.supported} onChange={(e) => set('listen', e.target.checked)} /> Entender respuestas habladas
           {!Listener.supported && <small> (este navegador no lo permite; usa los botones)</small>}
@@ -69,6 +74,7 @@ export function Setup({ initial, onStart, onHistory }: { initial: Settings; onSt
       <button className="primary big" disabled={!s.participantId.trim()} onClick={() => onStart(s)}>
         Iniciar videollamada
       </button>
+      <button className="link" onClick={onRecorder}>Voz grabada de la operadora ({recorded} de {PHRASES.length} frases)</button>
       <button className="link" onClick={onHistory}>Sesiones guardadas ({nSessions})</button>
     </div>
   );
