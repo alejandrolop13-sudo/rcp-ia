@@ -1,14 +1,15 @@
 {
  "voice": "ef_dora",
  "engine": "kokoro-v1.0",
+ "speed": 0.82,
  "phrases": {
   "responsiveness": {
    "file": "responsiveness.mp3",
-   "text": "Hola, soy de emergencias y estoy contigo. Vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. ¿Te responde?"
+   "text": "Hola, soy de emergencias. Mantén la calma: estoy contigo, y vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. Dime, ¿te responde?"
   },
   "reprompt": {
    "file": "reprompt.mp3",
-   "text": "Tranquilo, tómate tu tiempo. ¿Te responde?"
+   "text": "Tómate tu tiempo. Dime, ¿te responde?"
   },
   "responsiveness_demo": {
    "file": "responsiveness_demo.mp3",
@@ -20,7 +21,7 @@
   },
   "breathing_check": {
    "file": "breathing_check.mp3",
-   "text": "Acerca tu oreja a su boca y mira su pecho unos segundos. ¿Respira con normalidad, o respira de forma rara, como bocanadas?"
+   "text": "Acerca tu oreja a su boca y mira su pecho unos segundos. Unas bocanadas sueltas cuentan como respiración anormal. Dime, ¿respira con normalidad?"
   },
   "airway_demo": {
    "file": "airway_demo.mp3",
@@ -28,11 +29,11 @@
   },
   "airway_timeout": {
    "file": "airway_timeout.mp3",
-   "text": "Ante cualquier duda, tranquilo: actuaremos como en una parada."
+   "text": "Ante cualquier duda, mantén la calma: actuaremos como en una parada."
   },
   "call": {
    "file": "call.mp3",
-   "text": "De acuerdo. Está en parada cardiorrespiratoria, pero tú puedes ayudarle mucho. La ambulancia ya va de camino, y yo te voy a guiar en todo momento."
+   "text": "De acuerdo. Escúchame con calma. Está en parada cardiorrespiratoria. Pero yo estoy contigo, y te voy a guiar en todo momento. La ambulancia ya va de camino."
   },
   "hands_intro": {
    "file": "hands_intro.mp3",

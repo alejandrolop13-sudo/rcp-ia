@@ -69,13 +69,13 @@ export const PHASE_LABEL: Record<Phase, string> = {
 
 // Frases cortas y directas, como un operador real. Cada pregunta se repite como mucho una vez.
 const SAY = {
-  responsiveness: 'Hola, soy de emergencias y estoy contigo. Vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. ¿Te responde?',
+  responsiveness: 'Hola, soy de emergencias. Mantén la calma: estoy contigo, y vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. Dime, ¿te responde?',
   responsivenessDemo: 'Sacúdele los hombros con un poco más de fuerza, sin miedo.',
   airway: 'Muy bien. Ahora vamos a abrirle la vía aérea. Pon una mano en su frente y dos dedos bajo la barbilla, e inclina suavemente la cabeza hacia atrás.',
-  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho unos segundos. ¿Respira con normalidad, o respira de forma rara, como bocanadas?',
+  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho unos segundos. Unas bocanadas sueltas cuentan como respiración anormal. Dime, ¿respira con normalidad?',
   airwayDemo: 'Inclina un poco más la cabeza hacia atrás. Lo estás haciendo bien.',
-  airwayTimeout: 'Ante cualquier duda, tranquilo: actuaremos como en una parada.',
-  callAndStart: 'De acuerdo. Está en parada cardiorrespiratoria, pero tú puedes ayudarle mucho. La ambulancia ya va de camino, y yo te voy a guiar en todo momento.',
+  airwayTimeout: 'Ante cualquier duda, mantén la calma: actuaremos como en una parada.',
+  callAndStart: 'De acuerdo. Escúchame con calma. Está en parada cardiorrespiratoria. Pero yo estoy contigo, y te voy a guiar en todo momento. La ambulancia ya va de camino.',
   hands: 'Coloca el talón de una mano en el centro del pecho y la otra encima. Brazos rectos. Empuja fuerte, siguiendo el ritmo del pitido. Vamos, empieza ahora.',
   ventilations: 'Ahora dale dos ventilaciones, con calma. Después vuelve a comprimir.',
   responsive: 'Muy bien, eso es buena señal. La ayuda va de camino. Quédate a su lado, háblale y vigila que siga respondiendo.',
@@ -83,7 +83,7 @@ const SAY = {
   aed: 'Perfecto. Enciende el desfibrilador y sigue sus instrucciones con calma. Cuando te lo diga, que nadie le toque.',
   aedDone: 'Muy bien. Sigue comprimiendo, lo estás haciendo genial.',
   backToCompressions: 'Muy bien, vuelve a las compresiones.',
-  reprompt: 'Tranquilo, tómate tu tiempo. ¿Te responde?',
+  reprompt: 'Tómate tu tiempo. Dime, ¿te responde?',
   switch: 'Llevas un buen rato. Si hay alguien más, podéis turnaros sin dejar de comprimir.',
   end: 'Has terminado. Lo has hecho muy bien. Gracias por tu ayuda.',
 };
