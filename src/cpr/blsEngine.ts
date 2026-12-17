@@ -69,36 +69,36 @@ export const PHASE_LABEL: Record<Phase, string> = {
 
 // Frases cortas y directas, como un operador real. Cada pregunta se repite como mucho una vez.
 const SAY = {
-  responsiveness: 'Emergencias. Tócale los hombros y háblale fuerte. ¿Responde?',
-  responsivenessDemo: 'Tócale los hombros con fuerza.',
-  airway: 'Mano en la frente, dos dedos en la barbilla. Inclina la cabeza hacia atrás.',
-  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho. ¿Respira con normalidad, o respira de forma rara, como bocanadas?',
-  airwayDemo: 'Inclina más la cabeza hacia atrás.',
-  airwayTimeout: '¿Respira con normalidad? Ante la duda, actuamos como en una parada.',
-  callAndStart: 'Está en parada. La ambulancia va en camino. Empieza las compresiones.',
-  hands: 'Manos en el centro del pecho, brazos rectos. Empuja fuerte y rápido, al ritmo del pitido.',
-  ventilations: 'Dos ventilaciones. Luego sigue comprimiendo.',
-  responsive: 'Bien. La ayuda va en camino. Quédate a su lado y vigílale.',
-  breathing: 'Ponle de lado y vigila que siga respirando. Si deja de respirar, avísame.',
-  aed: 'Enciende el desfibrilador y sigue sus instrucciones. Que nadie le toque durante la descarga.',
-  aedDone: 'Sigue comprimiendo.',
-  backToCompressions: 'Vuelve a las compresiones.',
-  reprompt: '¿Te responde?',
-  switch: 'Si hay alguien más, cambiad de reanimador.',
-  end: 'Fin de la simulación. Gracias.',
+  responsiveness: 'Hola, soy de emergencias y estoy contigo. Vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. ¿Te responde?',
+  responsivenessDemo: 'Sacúdele los hombros con un poco más de fuerza, sin miedo.',
+  airway: 'Muy bien. Ahora vamos a abrirle la vía aérea. Pon una mano en su frente y dos dedos bajo la barbilla, e inclina suavemente la cabeza hacia atrás.',
+  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho unos segundos. ¿Respira con normalidad, o respira de forma rara, como bocanadas?',
+  airwayDemo: 'Inclina un poco más la cabeza hacia atrás. Lo estás haciendo bien.',
+  airwayTimeout: 'Ante cualquier duda, tranquilo: actuaremos como en una parada.',
+  callAndStart: 'De acuerdo. Está en parada cardiorrespiratoria, pero tú puedes ayudarle mucho. La ambulancia ya va de camino, y yo te voy a guiar en todo momento.',
+  hands: 'Coloca el talón de una mano en el centro del pecho y la otra encima. Brazos rectos. Empuja fuerte, siguiendo el ritmo del pitido. Vamos, empieza ahora.',
+  ventilations: 'Ahora dale dos ventilaciones, con calma. Después vuelve a comprimir.',
+  responsive: 'Muy bien, eso es buena señal. La ayuda va de camino. Quédate a su lado, háblale y vigila que siga respondiendo.',
+  breathing: 'Bien. Ponle de lado, con cuidado, y vigila que siga respirando. Si deja de respirar, dímelo enseguida.',
+  aed: 'Perfecto. Enciende el desfibrilador y sigue sus instrucciones con calma. Cuando te lo diga, que nadie le toque.',
+  aedDone: 'Muy bien. Sigue comprimiendo, lo estás haciendo genial.',
+  backToCompressions: 'Muy bien, vuelve a las compresiones.',
+  reprompt: 'Tranquilo, tómate tu tiempo. ¿Te responde?',
+  switch: 'Llevas un buen rato. Si hay alguien más, podéis turnaros sin dejar de comprimir.',
+  end: 'Has terminado. Lo has hecho muy bien. Gracias por tu ayuda.',
 };
 
 const CORRECTIONS = {
-  pause: { text: 'No pares, sigue el ritmo del metrónomo.', mood: 'urgent' as Mood, urgent: true },
-  noTracking: { text: 'No te veo. Ponte de lado a la cámara.', mood: 'concerned' as Mood },
-  hands: { text: 'Manos en el centro del pecho.', mood: 'concerned' as Mood },
-  slow: { text: 'Más rápido, sigue el metrónomo.', mood: 'concerned' as Mood },
-  fast: { text: 'Más despacio, sigue el metrónomo.', mood: 'concerned' as Mood },
-  shallow: { text: 'Más fuerte.', mood: 'concerned' as Mood },
-  deep: { text: 'Menos fuerte.', mood: 'concerned' as Mood },
-  arms: { text: 'Brazos rectos.', mood: 'concerned' as Mood },
-  shoulders: { text: 'Hombros encima de las manos.', mood: 'concerned' as Mood },
-  recoil: { text: 'Deja subir el pecho del todo.', mood: 'concerned' as Mood },
+  pause: { text: 'Sigue comprimiendo, no pares. Sigue el ritmo del pitido.', mood: 'urgent' as Mood, urgent: true },
+  noTracking: { text: 'No consigo verte bien. Ponte de lado a la cámara, por favor.', mood: 'concerned' as Mood },
+  hands: { text: 'Coloca las manos un poco más en el centro del pecho.', mood: 'concerned' as Mood },
+  slow: { text: 'Un poco más rápido, al ritmo del pitido.', mood: 'concerned' as Mood },
+  fast: { text: 'Un poco más despacio, sigue el pitido con calma.', mood: 'concerned' as Mood },
+  shallow: { text: 'Empuja un poco más fuerte, tú puedes.', mood: 'concerned' as Mood },
+  deep: { text: 'Un poco menos fuerte.', mood: 'concerned' as Mood },
+  arms: { text: 'Mantén los brazos rectos.', mood: 'concerned' as Mood },
+  shoulders: { text: 'Pon los hombros justo encima de las manos.', mood: 'concerned' as Mood },
+  recoil: { text: 'Deja que el pecho suba del todo entre cada compresión.', mood: 'concerned' as Mood },
 };
 export type CorrectionKey = keyof typeof CORRECTIONS;
 
@@ -115,7 +115,7 @@ export const CORRECTION_LABEL: Record<CorrectionKey, string> = {
   recoil: 'Descompresión incompleta',
 };
 
-const PRAISE = ['Muy bien, sigue así.', 'Perfecto.', 'Muy bien, no pares.'];
+const PRAISE = ['Lo estás haciendo muy bien, sigue así.', 'Perfecto, ese es el ritmo.', 'Muy bien. Ánimo, la ayuda está en camino.'];
 
 /** Catálogo de todas las frases de la operadora: id (= nombre del audio grabado) y texto. */
 const SAY_IDS: Record<string, keyof typeof SAY> = {
@@ -300,9 +300,9 @@ export class BlsEngine {
         }
         const isResp = this.phase === 'responsiveness';
         const done = isResp ? this.observed.stimulating : this.observed.headTilt || this.observed.lookListenFeel;
-        // Margen para que la operadora termine de dar las instrucciones antes de evaluar
-        const instrMs = isResp ? 4000 : 8000;
-        if (verifierActive && !done && !this.demoPrompted && inPhase > instrMs + 4000) {
+        if (speaking) return [];
+        // Tras terminar de hablar, se deja tiempo para hacer la maniobra antes de recordarla
+        if (verifierActive && !done && !this.demoPrompted && sincePrompt > 5000) {
           this.demoPrompted = true;
           this.lastPrompt = t;
           this.log(t, 'assessment_prompt', { phase: this.phase });

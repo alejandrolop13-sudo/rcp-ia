@@ -20,7 +20,7 @@ describe('BlsEngine', () => {
     expect(e.start(0)).toEqual([]);
     const u = e.answer('framing_ok', 1000);
     expect(e.phase).toBe('responsiveness');
-    expect(u[0].text).toMatch(/Responde/);
+    expect(u[0].text).toMatch(/responde/i);
     expect(e.answer('no_response', 3000).map((x) => x.text).join(' ')).toMatch(/Respira/);
   });
 
