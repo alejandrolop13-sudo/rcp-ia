@@ -67,8 +67,9 @@ export class Voice {
     }
   }
 
+  /** Hablando o con frases pendientes en la cola. */
   get isSpeaking() {
-    return this.speaking;
+    return this.speaking || this.queue.length > 0;
   }
 
   say(list: Utterance[]) {
@@ -122,7 +123,7 @@ export class Voice {
     const ut = new SpeechSynthesisUtterance(u.text);
     ut.lang = 'es-ES';
     if (this.voice) ut.voice = this.voice;
-    ut.rate = u.urgent ? 1.1 : 1.0;
+    ut.rate = u.urgent ? 0.95 : 0.88; // ritmo pausado y tranquilo
     ut.pitch = 1.0;
     ut.onboundary = () => {
       this.mouth = 1;
@@ -139,7 +140,8 @@ export class Voice {
     this.speaking = false;
     this.mouth = 0;
     this.onSpeakEnd?.();
-    this.next();
+    // Una breve pausa entre frases seguidas, como haría una persona
+    if (this.queue.length) setTimeout(() => this.next(), 400);
   }
 
   stop() {

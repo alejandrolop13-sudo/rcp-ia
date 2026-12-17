@@ -14,7 +14,7 @@ phrases_path, out_dir = sys.argv[1], sys.argv[2]
 model = sys.argv[3] if len(sys.argv) > 3 else "kokoro.onnx"
 voices = sys.argv[4] if len(sys.argv) > 4 else "voices.bin"
 voice = os.environ.get("VOICE", "ef_dora")
-speed = float(os.environ.get("SPEED", "1.05"))
+speed = float(os.environ.get("SPEED", "0.88"))  # ritmo pausado y tranquilo
 
 os.makedirs(out_dir, exist_ok=True)
 k = Kokoro(model, voices)
