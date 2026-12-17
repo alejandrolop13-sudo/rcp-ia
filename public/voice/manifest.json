@@ -20,7 +20,7 @@
   },
   "breathing_check": {
    "file": "breathing_check.mp3",
-   "text": "Acerca tu oreja a su boca y mira su pecho. ¿Respira normal?"
+   "text": "Acerca tu oreja a su boca y mira su pecho. ¿Respira con normalidad, o respira de forma rara, como bocanadas?"
   },
   "airway_demo": {
    "file": "airway_demo.mp3",
@@ -28,7 +28,7 @@
   },
   "airway_timeout": {
    "file": "airway_timeout.mp3",
-   "text": "¿Respira normal? Ante la duda, actuamos como en una parada."
+   "text": "¿Respira con normalidad? Ante la duda, actuamos como en una parada."
   },
   "call": {
    "file": "call.mp3",

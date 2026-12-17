@@ -122,6 +122,17 @@ describe('parseSpeech', () => {
     expect(parseSpeech('Sí, sí respira', 'airway_breathing')).toBe('breathing_normal');
     expect(parseSpeech('nada, no hace nada', 'responsiveness')).toBe('no_response');
     expect(parseSpeech('ya está el desfibrilador', 'compressions')).toBe('aed_arrived');
+    expect(parseSpeech('respira de forma rara', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('da bocanadas', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('respira anormal', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('con normalidad', 'airway_breathing')).toBe('breathing_normal');
+    expect(parseSpeech('respira normal', 'airway_breathing')).toBe('breathing_normal');
+    expect(parseSpeech('No, no respira', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('no respira', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('respira raro', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('boquea', 'airway_breathing')).toBe('not_breathing');
+    expect(parseSpeech('No, no responde', 'responsiveness')).toBe('no_response');
+    expect(parseSpeech('sí, sí que responde', 'responsiveness')).toBe('responds');
   });
 });
 

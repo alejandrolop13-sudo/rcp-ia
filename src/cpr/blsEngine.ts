@@ -72,9 +72,9 @@ const SAY = {
   responsiveness: 'Emergencias. Tócale los hombros y háblale fuerte. ¿Responde?',
   responsivenessDemo: 'Tócale los hombros con fuerza.',
   airway: 'Mano en la frente, dos dedos en la barbilla. Inclina la cabeza hacia atrás.',
-  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho. ¿Respira normal?',
+  breathingCheck: 'Acerca tu oreja a su boca y mira su pecho. ¿Respira con normalidad, o respira de forma rara, como bocanadas?',
   airwayDemo: 'Inclina más la cabeza hacia atrás.',
-  airwayTimeout: '¿Respira normal? Ante la duda, actuamos como en una parada.',
+  airwayTimeout: '¿Respira con normalidad? Ante la duda, actuamos como en una parada.',
   callAndStart: 'Está en parada. La ambulancia va en camino. Empieza las compresiones.',
   hands: 'Manos en el centro del pecho, brazos rectos. Empuja fuerte y rápido, al ritmo del pitido.',
   ventilations: 'Dos ventilaciones. Luego sigue comprimiendo.',
@@ -426,9 +426,13 @@ export function parseSpeech(text: string, phase: Phase): Answer | null {
       return null;
     case 'airway_breathing':
     case 'breathing_end':
-      if (has('no respira', 'respira mal', 'boquea', 'bocanada', 'ronca', 'no se', 'no lo se', 'no estoy seguro', 'ha dejado de respirar', 'dejado de respirar')) return 'not_breathing';
+      // Respiración anormal (bocanadas/gasping) = parada (ERC)
+      if (
+        has('no respira', 'respira mal', 'mal', 'raro', 'rara', 'anormal', 'anormalmente', 'boquea', 'bocanada', 'boqueadas', 'jadea', 'ronca', 'ronquido',
+          'no se', 'no lo se', 'no estoy seguro', 'dudo', 'ha dejado de respirar', 'dejado de respirar')
+      ) return 'not_breathing';
       if (no) return 'not_breathing';
-      if (phase === 'airway_breathing' && (has('respira') || yes)) return 'breathing_normal';
+      if (phase === 'airway_breathing' && (has('normal', 'normalidad', 'respira bien', 'bien', 'respira') || yes)) return 'breathing_normal';
       return null;
     case 'ventilations':
       if (has('hecho', 'ya esta', 'listo', 'ya ') || yes) return 'ventilations_done';

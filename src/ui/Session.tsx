@@ -169,6 +169,9 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
             setPartial(text);
             const a = parseSpeech(text, engine.current.phase);
             if (!a && !isFinal) return; // esperar a que termine la frase
+            // Las respuestas tranquilizadoras se confirman con la frase completa:
+            // "respira…" puede acabar en "…mal", y "responde…" no debe adelantarse
+            if (!isFinal && (a === 'responds' || a === 'breathing_normal')) return;
             setHeard(text);
             engine.current.events.push({ t: now(), type: 'heard', data: { text, parsed: a, final: isFinal } });
             if (a) {
