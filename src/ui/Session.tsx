@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { loadClips } from '../audio/clips';
+import { loadBundledVoice, loadClips } from '../audio/clips';
 import { isEcho, Listener, type ListenerState } from '../audio/listener';
 import { Metronome } from '../audio/metronome';
 import { Voice } from '../audio/voice';
 import { CPR_TARGETS, GUIDANCE } from '../config';
-import { BlsEngine, PHASE_LABEL, parseSpeech, type Answer, type Mood, type Phase, type Utterance } from '../cpr/blsEngine';
+import { BlsEngine, PHASE_LABEL, PHRASES, parseSpeech, type Answer, type Mood, type Phase, type Utterance } from '../cpr/blsEngine';
 import { CompressionAnalyzer, LM, type CprSnapshot, type Pt } from '../cpr/compressionAnalyzer';
 import { saveSession, summarize, type SessionRecord } from '../log/sessionLog';
 import type { Settings } from '../settings';
@@ -121,7 +121,9 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           video: { facingMode: settings.facing, width: { ideal: 1280 }, height: { ideal: 720 } },
           audio: false,
         });
-        v.setClips(await loadClips());
+        const clips = new Map<string, Blob | string>(settings.voiceSource === 'natural' ? await loadBundledVoice(PHRASES) : []);
+        for (const [id, b] of await loadClips()) clips.set(id, b); // las grabaciones propias mandan
+        v.setClips(clips);
         const video = videoRef.current!;
         video.srcObject = stream;
         await video.play();
@@ -469,6 +471,8 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
             <button
               onClick={() => {
                 // El micrófono se abre dentro del toque (necesario en Safari/iPhone)
+                voice.current.unlock();
+                metro.current.unlock();
                 if (settings.listen && Listener.supported) listener.current.start();
                 answer('framing_ok');
               }}
@@ -499,7 +503,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           <span>Escala: {analyzer.current.scaleSource === 'manikin' ? 'maniquí' : 'antebrazo'}</span>
           <span>Verificador: {verifierState === 'on' ? 'activo' : verifierState === 'off' ? 'apagado' : 'no disponible'}</span>
           {heard && <span>Oído: “{heard}”</span>}
-          <span>Voz: {voice.current.recordedCount ? `grabada (${voice.current.recordedCount} frases)` : voice.current.voiceName ?? 'del dispositivo'}</span>
+          <span>Voz: {voice.current.recordedCount ? `audios (${voice.current.recordedCount} frases)` : voice.current.voiceName ?? 'del dispositivo'}</span>
           <button className="link small" onClick={() => setShowBackup((x) => !x)}>
             {showBackup ? 'Ocultar botones de respaldo' : 'Botones de respaldo (investigador)'}
           </button>

@@ -58,6 +58,13 @@ export function Setup({ initial, onStart, onHistory, onRecorder }: { initial: Se
       <fieldset>
         <legend>Asistente</legend>
         <label className="chk"><input type="checkbox" checked={s.voice} onChange={(e) => set('voice', e.target.checked)} /> Voz de la operadora</label>
+        <label>
+          Tipo de voz
+          <select value={s.voiceSource} onChange={(e) => set('voiceSource', e.target.value as Settings['voiceSource'])}>
+            <option value="natural">Natural (incluida en la app)</option>
+            <option value="device">Sintética del dispositivo</option>
+          </select>
+        </label>
         <label className="chk"><input type="checkbox" checked={s.metronome} onChange={(e) => set('metronome', e.target.checked)} /> Metrónomo a 110/min</label>
         {!Listener.supported && <p className="warn">Este navegador no entiende la voz. Usa Chrome (Android u ordenador) o Safari con Siri activado.</p>}
         <label className="chk">

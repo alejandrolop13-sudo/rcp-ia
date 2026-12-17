@@ -9,6 +9,8 @@ export interface Settings {
   manikinRefCm: number;
   forearmCm: number;
   voice: boolean;
+  /** natural = voz neuronal incluida en la app; device = voz sintética del dispositivo. Las grabaciones propias tienen prioridad. */
+  voiceSource: 'natural' | 'device';
   listen: boolean;
   metronome: boolean;
   verifier: boolean;
@@ -23,6 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   manikinRefCm: 0,
   forearmCm: ANALYZER.defaultForearmCm,
   voice: true,
+  voiceSource: 'natural',
   listen: true,
   metronome: true,
   verifier: true,

@@ -18,10 +18,30 @@ export class Voice {
   lastEnd = 0;
   private clips = new Map<string, string>(); // id → URL del audio grabado
   private audio: HTMLAudioElement | null = null;
+  /** Un único reproductor reutilizado: en iPhone solo puede sonar si se "desbloqueó" con un toque. */
+  private player: HTMLAudioElement | null = typeof Audio !== 'undefined' ? new Audio() : null;
 
-  setClips(clips: Map<string, Blob>) {
-    for (const url of this.clips.values()) URL.revokeObjectURL(url);
-    this.clips = new Map([...clips].map(([id, b]) => [id, URL.createObjectURL(b)]));
+  /** Llamar dentro de un toque del usuario (Safari en iPhone bloquea el audio que no empieza con un gesto). */
+  unlock() {
+    const p = this.player;
+    if (!p) return;
+    p.muted = true;
+    p.src = SILENCE;
+    p.play()
+      .then(() => {
+        if (p.src === SILENCE) p.pause();
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (p.src === SILENCE) p.muted = false;
+      });
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+  }
+
+  /** Audios de las frases: URL (voz incluida en la app) o Blob (grabación propia, tiene prioridad). */
+  setClips(clips: Map<string, Blob | string>) {
+    for (const url of this.clips.values()) if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+    this.clips = new Map([...clips].map(([id, b]) => [id, typeof b === 'string' ? b : URL.createObjectURL(b)]));
   }
 
   get recordedCount() {
@@ -68,6 +88,7 @@ export class Voice {
   private cancelCurrent() {
     if (this.audio) {
       this.audio.onended = null;
+      this.audio.onerror = null;
       this.audio.pause();
       this.audio = null;
     }
@@ -82,7 +103,9 @@ export class Voice {
     const clip = this.clips.get(u.key);
     if (this.enabled && clip) {
       // Grabación con voz humana
-      const a = new Audio(clip);
+      const a = this.player ?? new Audio();
+      a.muted = false;
+      a.src = clip;
       this.audio = a;
       this.speaking = true;
       a.onended = () => this.finish();
@@ -129,6 +152,9 @@ export class Voice {
     return this.voice?.name ?? null;
   }
 }
+
+// 0,1 s de silencio en WAV para desbloquear el reproductor
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 
 const CORRECTION_KEYS = new Set(['hands', 'slow', 'fast', 'shallow', 'deep', 'arms', 'shoulders', 'recoil', 'noTracking']);
 

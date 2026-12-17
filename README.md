@@ -19,7 +19,9 @@ Una operadora virtual atiende la "videollamada": ve al reanimador por la cámara
 
 La interacción con el reanimador es solo por voz: basta con contestar "sí" o "no" a cada pregunta ("¿Responde?", "¿Respira normal?"), o frases como "no respira" o "ha llegado el desfibrilador". La operadora hace preguntas cortas, las repite como mucho una vez y, si sigue sin respuesta, actúa como indica el ERC ante la duda (lo deja registrado). Los botones de respaldo quedan ocultos para el investigador.
 
-**Voz natural:** en "Voz grabada de la operadora" una persona graba las 30 frases una vez; desde entonces la app usa esas grabaciones en lugar de la voz sintética, iguales para todos los participantes. Las grabaciones se pueden exportar e importar para usarlas en otro dispositivo. Sin grabaciones, la app elige la voz más natural del dispositivo (en Edge, las voces "Natural").
+**Voz natural incluida:** las 30 frases vienen pregeneradas con Kokoro (TTS neuronal libre, licencia Apache 2.0, voz española "ef_dora") en `public/voice/`, así que suenan igual en cualquier dispositivo. Si cambias el texto de una frase, regenera los audios con `scripts/generate-voice.py` (instrucciones dentro); mientras tanto esa frase usa la voz del dispositivo.
+
+**Voz grabada (opcional):** en "Voz grabada de la operadora" una persona graba las 30 frases una vez; desde entonces la app usa esas grabaciones en lugar de la voz sintética, iguales para todos los participantes. Las grabaciones se pueden exportar e importar para usarlas en otro dispositivo. Sin grabaciones, la app elige la voz más natural del dispositivo (en Edge, las voces "Natural").
 
 ## Cómo se mide
 

@@ -1,0 +1,126 @@
+{
+ "voice": "ef_dora",
+ "engine": "kokoro-v1.0",
+ "phrases": {
+  "responsiveness": {
+   "file": "responsiveness.mp3",
+   "text": "Emergencias. Tócale los hombros y háblale fuerte. ¿Responde?"
+  },
+  "reprompt": {
+   "file": "reprompt.mp3",
+   "text": "¿Te responde?"
+  },
+  "responsiveness_demo": {
+   "file": "responsiveness_demo.mp3",
+   "text": "Tócale los hombros con fuerza."
+  },
+  "airway": {
+   "file": "airway.mp3",
+   "text": "Mano en la frente, dos dedos en la barbilla. Inclina la cabeza hacia atrás."
+  },
+  "breathing_check": {
+   "file": "breathing_check.mp3",
+   "text": "Acerca tu oreja a su boca y mira su pecho. ¿Respira normal?"
+  },
+  "airway_demo": {
+   "file": "airway_demo.mp3",
+   "text": "Inclina más la cabeza hacia atrás."
+  },
+  "airway_timeout": {
+   "file": "airway_timeout.mp3",
+   "text": "¿Respira normal? Ante la duda, actuamos como en una parada."
+  },
+  "call": {
+   "file": "call.mp3",
+   "text": "Está en parada. La ambulancia va en camino. Empieza las compresiones."
+  },
+  "hands_intro": {
+   "file": "hands_intro.mp3",
+   "text": "Manos en el centro del pecho, brazos rectos. Empuja fuerte y rápido, al ritmo del pitido."
+  },
+  "ventilations": {
+   "file": "ventilations.mp3",
+   "text": "Dos ventilaciones. Luego sigue comprimiendo."
+  },
+  "resume_vent": {
+   "file": "resume_vent.mp3",
+   "text": "Vuelve a las compresiones."
+  },
+  "responsive": {
+   "file": "responsive.mp3",
+   "text": "Bien. La ayuda va en camino. Quédate a su lado y vigílale."
+  },
+  "breathing": {
+   "file": "breathing.mp3",
+   "text": "Ponle de lado y vigila que siga respirando. Si deja de respirar, avísame."
+  },
+  "aed": {
+   "file": "aed.mp3",
+   "text": "Enciende el desfibrilador y sigue sus instrucciones. Que nadie le toque durante la descarga."
+  },
+  "resume": {
+   "file": "resume.mp3",
+   "text": "Sigue comprimiendo."
+  },
+  "switch": {
+   "file": "switch.mp3",
+   "text": "Si hay alguien más, cambiad de reanimador."
+  },
+  "end": {
+   "file": "end.mp3",
+   "text": "Fin de la simulación. Gracias."
+  },
+  "pause": {
+   "file": "pause.mp3",
+   "text": "¡No pares!"
+  },
+  "noTracking": {
+   "file": "noTracking.mp3",
+   "text": "No te veo. Ponte de lado a la cámara."
+  },
+  "hands": {
+   "file": "hands.mp3",
+   "text": "Manos en el centro del pecho."
+  },
+  "slow": {
+   "file": "slow.mp3",
+   "text": "Más rápido."
+  },
+  "fast": {
+   "file": "fast.mp3",
+   "text": "Más despacio."
+  },
+  "shallow": {
+   "file": "shallow.mp3",
+   "text": "Más fuerte."
+  },
+  "deep": {
+   "file": "deep.mp3",
+   "text": "Menos fuerte."
+  },
+  "arms": {
+   "file": "arms.mp3",
+   "text": "Brazos rectos."
+  },
+  "shoulders": {
+   "file": "shoulders.mp3",
+   "text": "Hombros encima de las manos."
+  },
+  "recoil": {
+   "file": "recoil.mp3",
+   "text": "Deja subir el pecho del todo."
+  },
+  "praise_0": {
+   "file": "praise_0.mp3",
+   "text": "Muy bien, sigue así."
+  },
+  "praise_1": {
+   "file": "praise_1.mp3",
+   "text": "Perfecto."
+  },
+  "praise_2": {
+   "file": "praise_2.mp3",
+   "text": "Muy bien, no pares."
+  }
+ }
+}
