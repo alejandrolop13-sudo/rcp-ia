@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadClips } from '../audio/clips';
-import { Listener } from '../audio/listener';
+import { isEcho, Listener, type ListenerState } from '../audio/listener';
 import { Metronome } from '../audio/metronome';
 import { Voice } from '../audio/voice';
 import { CPR_TARGETS, GUIDANCE } from '../config';
@@ -52,7 +52,10 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
   const [observed, setObserved] = useState(engine.current.observations);
   const [elapsed, setElapsed] = useState(0);
   const [showBackup, setShowBackup] = useState(false);
-  const [listening, setListening] = useState(false);
+  const [micState, setMicState] = useState<ListenerState>('off');
+  const [micError, setMicError] = useState('');
+  const [partial, setPartial] = useState('');
+  const lastOperatorText = useRef('');
   const toolRef = useRef<Tool>('none');
   toolRef.current = tool;
 
@@ -100,11 +103,17 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
     const v = voice.current;
     v.enabled = settings.voice;
     v.onSpeakStart = (u) => {
+      lastOperatorText.current = u.text;
+      listener.current.pause();
       setCaption(u.text);
       setMood(u.mood);
       setSpeaking(true);
     };
-    v.onSpeakEnd = () => setSpeaking(false);
+    v.onSpeakEnd = () => {
+      setSpeaking(false);
+      // Pequeña espera para que el altavoz termine antes de abrir el micrófono
+      setTimeout(() => !v.isSpeaking && listener.current.resume(), 250);
+    };
 
     (async () => {
       try {
@@ -147,16 +156,24 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
         };
         say(engine.current.start(0));
         if (settings.listen && Listener.supported) {
-          listener.current.onText = (text) => {
-            // Se ignora lo que se oye mientras habla la operadora (eco de su propia voz)
-            if (v.isSpeaking || performance.now() - v.lastEnd < 500) return;
-            setHeard(text);
-            const a = parseSpeech(text, engine.current.phase);
-            engine.current.events.push({ t: now(), type: 'heard', data: { text, parsed: a } });
-            if (a) answer(a, 'voice');
+          const L = listener.current;
+          L.onState = (st, err) => {
+            setMicState(st);
+            if (st === 'error') setMicError(err ?? '');
+            else if (st === 'listening') setMicError('');
           };
-          listener.current.start();
-          setListening(true);
+          L.onText = (text, isFinal) => {
+            if (isEcho(text, lastOperatorText.current)) return; // eco de la propia operadora
+            setPartial(text);
+            const a = parseSpeech(text, engine.current.phase);
+            if (!a && !isFinal) return; // esperar a que termine la frase
+            setHeard(text);
+            engine.current.events.push({ t: now(), type: 'heard', data: { text, parsed: a, final: isFinal } });
+            if (a) {
+              L.flush(); // descarta el resto para que la misma palabra no conteste a la siguiente pregunta
+              answer(a, 'voice');
+            }
+          };
         }
         setStatus('ready');
         raf = requestAnimationFrame(loop);
@@ -429,12 +446,36 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
           </div>
         </div>
 
-        {phase !== 'framing' && listening && (
-          <div className={speaking ? 'mic' : 'mic on'}>{speaking ? 'La operadora habla…' : 'Escuchando: responde en voz alta'}</div>
+        {phase !== 'framing' && settings.listen && (
+          <div className={`mic ${micState === 'listening' ? 'on' : micState === 'error' ? 'err' : ''}`}>
+            {!Listener.supported
+              ? 'Este navegador no reconoce la voz'
+              : micState === 'error'
+                ? micError
+                : speaking
+                  ? 'La operadora habla…'
+                  : micState === 'listening'
+                    ? 'Escuchando: responde en voz alta'
+                    : 'Abriendo el micrófono…'}
+            {partial && <div className="partial">Te he entendido: «{partial}»</div>}
+            {micState === 'error' && (
+              <button className="sec" onClick={() => listener.current.start()}>Reintentar micrófono</button>
+            )}
+          </div>
         )}
 
         <div className="answers">
-          {phase === 'framing' && <button onClick={() => answer('framing_ok')}>Empezar llamada</button>}
+          {phase === 'framing' && (
+            <button
+              onClick={() => {
+                // El micrófono se abre dentro del toque (necesario en Safari/iPhone)
+                if (settings.listen && Listener.supported) listener.current.start();
+                answer('framing_ok');
+              }}
+            >
+              Empezar llamada
+            </button>
+          )}
           {showBackup && phase === 'responsiveness' && (
             <>
               <button onClick={() => answer('no_response')}>No responde</button>

@@ -74,7 +74,7 @@ const SAY = {
   airway: 'Mano en la frente, dos dedos en la barbilla. Inclina la cabeza hacia atrás.',
   breathingCheck: 'Acerca tu oreja a su boca y mira su pecho. ¿Respira normal?',
   airwayDemo: 'Inclina más la cabeza hacia atrás.',
-  airwayTimeout: '¿Respira normal? Si dudas, di no.',
+  airwayTimeout: '¿Respira normal? Ante la duda, actuamos como en una parada.',
   callAndStart: 'Está en parada. La ambulancia va en camino. Empieza las compresiones.',
   hands: 'Manos en el centro del pecho, brazos rectos. Empuja fuerte y rápido, al ritmo del pitido.',
   ventilations: 'Dos ventilaciones. Luego sigue comprimiendo.',
@@ -83,7 +83,7 @@ const SAY = {
   aed: 'Enciende el desfibrilador y sigue sus instrucciones. Que nadie le toque durante la descarga.',
   aedDone: 'Sigue comprimiendo.',
   backToCompressions: 'Vuelve a las compresiones.',
-  reprompt: '¿Responde, sí o no?',
+  reprompt: '¿Te responde?',
   switch: 'Si hay alguien más, cambiad de reanimador.',
   end: 'Fin de la simulación. Gracias.',
 };
