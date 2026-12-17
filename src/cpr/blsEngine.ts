@@ -147,6 +147,8 @@ export class BlsEngine {
   private verifierUsed = false;
   /** Veces que se ha repetido la pregunta sin respuesta en la fase actual. */
   private noAnswerCount = 0;
+  private lastLoggedEarly = 0;
+  private lastCount = 0;
   readonly events: EngineEvent[] = [];
   /** Corrección activa (para la interfaz). */
   currentIssue: CorrectionKey | null = null;
@@ -245,6 +247,7 @@ export class BlsEngine {
     this.log(t, 'call_emergency');
     this.enter('compressions', t);
     this.compressionStart = t;
+    this.compressionsAtCycleStart = this.lastCount; // movimientos previos no cuentan para el ciclo 30:2
     this.lastSwitch = t;
     this.lastCorrection = t; // deja tiempo para colocarse
     return [
@@ -278,6 +281,7 @@ export class BlsEngine {
   /** Se llama en cada fotograma. Devuelve lo que hay que decir ahora. */
   tick(t: number, s: CprSnapshot | null, framingReady: boolean, verifierActive: boolean, speaking = false): Utterance[] {
     if (verifierActive) this.verifierUsed = true;
+    if (s) this.lastCount = s.compressionCount;
     // Mientras la operadora habla no corre la espera de respuesta
     if (speaking && (this.phase === 'responsiveness' || this.phase === 'airway_breathing')) this.lastPrompt = t;
     const inPhase = t - this.phaseStart;
@@ -288,13 +292,11 @@ export class BlsEngine {
         return [];
       case 'responsiveness':
       case 'airway_breathing': {
-        // Compresiones antes de terminar la valoración: se registra y se avanza
-        if (s?.compressing && s.compressionCount >= 3) {
+        // La valoración se decide SOLO con la respuesta del reanimador: el movimiento de brazos al
+        // estimular los hombros no debe confundirse con compresiones. Se registra pero no cambia de fase.
+        if (s?.compressing && s.compressionCount - this.lastLoggedEarly >= 5) {
+          this.lastLoggedEarly = s.compressionCount;
           this.log(t, 'early_compressions', { phase: this.phase });
-          this.enter('compressions', t);
-          this.compressionStart = t;
-          this.lastSwitch = t;
-          return [{ text: SAY.hands, mood: 'neutral', key: 'hands_intro' }];
         }
         const isResp = this.phase === 'responsiveness';
         const done = isResp ? this.observed.stimulating : this.observed.headTilt || this.observed.lookListenFeel;

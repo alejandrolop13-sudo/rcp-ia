@@ -7,6 +7,8 @@ export interface Settings {
   mode: Mode;
   /** Altura real del torso del maniquí en vista lateral (suelo → esternón), en cm, medida con cinta. */
   manikinRefCm: number;
+  /** Longitud del maniquí de la cabeza a la cintura (cm), referencia alternativa de escala. */
+  manikinLengthCm: number;
   forearmCm: number;
   voice: boolean;
   /** natural = voz neuronal incluida en la app; device = voz sintética del dispositivo. Las grabaciones propias tienen prioridad. */
@@ -23,6 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   group: 'G4 - Videollamada con IA',
   mode: 'compression_only',
   manikinRefCm: 19.5, // Laerdal QCPR del estudio: 19–20 cm del suelo al esternón
+  manikinLengthCm: 65,
   forearmCm: ANALYZER.defaultForearmCm,
   voice: true,
   voiceSource: 'natural',
@@ -38,6 +41,7 @@ export const loadSettings = (): Settings => {
   try {
     const s = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}'), participantId: '' };
     if (!s.manikinRefCm) s.manikinRefCm = DEFAULT_SETTINGS.manikinRefCm;
+    if (!s.manikinLengthCm) s.manikinLengthCm = DEFAULT_SETTINGS.manikinLengthCm;
     return s;
   } catch {
     return DEFAULT_SETTINGS;

@@ -136,3 +136,16 @@ describe('catálogo de frases', () => {
     for (const u of said) expect(PHRASES.find((p) => p.id === u.key)?.text).toBe(u.text);
   });
 });
+
+describe('valoración', () => {
+  it('no salta a compresiones por el movimiento de estimular los hombros', () => {
+    const e = new BlsEngine();
+    e.start(0); e.answer('framing_ok', 0);
+    const u = e.tick(3000, snap({ compressionCount: 8, compressing: true }), true, false);
+    expect(e.phase).toBe('responsiveness');
+    expect(u.length).toBe(0);
+    e.answer('responds', 4000);
+    expect(e.phase).toBe('responsive_end');
+    expect(e.tick(6000, snap({ compressionCount: 20, rate: 80 }), true, false)).toEqual([]);
+  });
+});

@@ -63,7 +63,9 @@ const r1 = (x: number | null) => (x == null ? null : Math.round(x * 10) / 10);
 export function summarize(rec: SessionRecord, endT: number): SessionSummary {
   const ev = rec.events;
   const firstPhase = (to: string) => ev.find((e) => e.type === 'phase' && e.data?.to === to)?.t ?? null;
-  const c = rec.compressions;
+  // Solo cuentan las compresiones desde que el algoritmo llega a la fase de compresiones
+  const cStart = ev.find((e) => e.type === 'phase' && e.data?.to === 'compressions')?.t ?? Infinity;
+  const c = rec.compressions.filter((x) => x.t >= cStart - 1000);
   // Los tiempos se miden desde que empieza la llamada (fin de la preparación)
   const t0 = ev.find((e) => e.type === 'call_start')?.t ?? 0;
   const s = (t: number | null) => (t == null ? null : r1((t - t0) / 1000));

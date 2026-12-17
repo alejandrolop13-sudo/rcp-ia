@@ -32,7 +32,7 @@ small { color: #94a3b8; }
 .sub { margin: 4px 0 0; color: #94a3b8; }
 .warn { background: #78350f; padding: 10px; border-radius: 8px; }
 label { display: block; font-size: 0.92rem; color: #cbd5e1; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
 .chk { display: flex; align-items: center; gap: 8px; }
 .chk input { width: auto; margin: 0; }
@@ -107,3 +107,4 @@ button.small { font-size: .75rem; padding: 4px 0; text-align: left; }
 .mic.err { background: #450a0a; color: #fecaca; }
 .mic .partial { margin-top: 4px; font-weight: 400; color: #e5e7eb; }
 .mic button { margin-top: 6px; padding: 6px 10px; }
+.checks button + button { margin-left: 0; }

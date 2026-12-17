@@ -44,6 +44,10 @@ export function Setup({ initial, onStart, onHistory, onRecorder }: { initial: Se
             onChange={(e) => set('manikinRefCm', Number(e.target.value))} />
         </label>
         <label>
+          Longitud del maniquí, cabeza a cintura (cm)
+          <input type="number" step="0.5" min="0" value={s.manikinLengthCm || ''} onChange={(e) => set('manikinLengthCm', Number(e.target.value))} />
+        </label>
+        <label>
           Antebrazo de reserva (cm)
           <input type="number" step="0.5" min="15" max="40" value={s.forearmCm} onChange={(e) => set('forearmCm', Number(e.target.value))} />
         </label>
