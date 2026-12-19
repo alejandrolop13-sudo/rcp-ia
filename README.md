@@ -63,6 +63,7 @@ Acepta el aviso del certificado local en el móvil. Se recomienda Chrome en Andr
 1. La altura del torso del QCPR (suelo a esternón) viene puesta a 19,5 cm; con 5–6 cm de compresión el pecho baja a unos 13,5–14,5 cm del suelo. Cámbiala si usas otro maniquí.
 2. Apoya el móvil en el suelo, en lateral al maniquí, a 1–2 m, con el torso del maniquí y el reanimador de perfil en el encuadre.
 3. En "Preparación": **Calibrar** (toca el suelo bajo el pecho y luego lo alto del pecho) y **Marcar** el centro del pecho.
+   Alternativas de escala con las medidas del maniquí del estudio: **Por longitud** (lo alto de la cabeza → base del torso, 74 cm) y **Por ancho** (lateral del tórax a la altura de la axila → esternón, 20 cm). Usa la medida que se vea más entera y menos inclinada en la imagen; la de altura suele ser la mejor en vista lateral.
 4. Sincroniza el reloj del ordenador del QCPR y el del móvil (hora automática de red) para alinear los registros.
 5. Pulsa **Empezar llamada**. Al terminar, pulsa **Terminar** y exporta.
 

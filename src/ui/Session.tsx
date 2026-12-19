@@ -12,7 +12,7 @@ import { DRAW_CONNECTIONS, PoseTracker } from '../vision/poseTracker';
 import { VisualVerifier } from '../vision/visualVerifier';
 import { Avatar } from './Avatar';
 
-type Tool = 'none' | 'chest' | 'cal_floor' | 'cal_top' | 'len_a' | 'len_b';
+type Tool = 'none' | 'chest' | 'cal_floor' | 'cal_top' | 'len_a' | 'len_b' | 'wid_a' | 'wid_b';
 
 const STEPS: Phase[] = ['framing', 'responsiveness', 'airway_breathing', 'compressions'];
 
@@ -323,14 +323,14 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
       setChestSet(true);
       ev.push({ t, type: 'chest_marker', data: { x: Math.round(p.x), y: Math.round(p.y) } });
       setTool('none');
-    } else if (tl === 'cal_floor' || tl === 'len_a') {
+    } else if (tl === 'cal_floor' || tl === 'len_a' || tl === 'wid_a') {
       calFloor.current = p;
       calLine.current = null;
-      setTool(tl === 'len_a' ? 'len_b' : 'cal_top');
-    } else if ((tl === 'cal_top' || tl === 'len_b') && calFloor.current) {
+      setTool(tl === 'len_a' ? 'len_b' : tl === 'wid_a' ? 'wid_b' : 'cal_top');
+    } else if ((tl === 'cal_top' || tl === 'len_b' || tl === 'wid_b') && calFloor.current) {
       const px = Math.hypot(p.x - calFloor.current.x, p.y - calFloor.current.y);
-      const ref = tl === 'cal_top' ? 'altura_torso' : 'longitud_maniqui';
-      const cm = tl === 'cal_top' ? settings.manikinRefCm : settings.manikinLengthCm;
+      const ref = tl === 'cal_top' ? 'altura_torso' : tl === 'wid_b' ? 'axila_esternon' : 'longitud_maniqui';
+      const cm = tl === 'cal_top' ? settings.manikinRefCm : tl === 'wid_b' ? settings.manikinHalfWidthCm : settings.manikinLengthCm;
       if (cm > 0 && px > 10) {
         analyzer.current.pxPerCm = px / cm;
         calLine.current = { a: calFloor.current, b: p };
@@ -356,7 +356,9 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
     cal_floor: 'Calibración 1/2: toca el suelo justo debajo del pecho del maniquí.',
     cal_top: `Calibración 2/2: toca la parte más alta del pecho, en vertical (${settings.manikinRefCm || '?'} cm).`,
     len_a: 'Calibración 1/2: toca la parte alta de la cabeza del maniquí.',
-    len_b: `Calibración 2/2: toca la cintura del maniquí (${settings.manikinLengthCm || '?'} cm).`,
+    len_b: `Calibración 2/2: toca la base del torso del maniquí (${settings.manikinLengthCm || '?'} cm).`,
+    wid_a: 'Calibración 1/2: toca el lateral del tórax, a la altura de la axila.',
+    wid_b: `Calibración 2/2: toca el centro del pecho, sobre el esternón (${settings.manikinHalfWidthCm || '?'} cm).`,
   };
 
   return (
@@ -403,6 +405,7 @@ export function Session({ settings, onEnd }: { settings: Settings; onEnd: (rec: 
                 Escala calibrada con el maniquí
                 <button onClick={() => setTool('cal_floor')} disabled={!settings.manikinRefCm}>Por altura</button>
                 <button className="sec" onClick={() => setTool('len_a')} disabled={!settings.manikinLengthCm}>Por longitud</button>
+                <button className="sec" onClick={() => setTool('wid_a')} disabled={!settings.manikinHalfWidthCm}>Por ancho</button>
                 {!settings.manikinRefCm && <small> (falta la altura del torso en la configuración)</small>}
               </li>
               <li className={chestSet ? 'ok' : ''}>

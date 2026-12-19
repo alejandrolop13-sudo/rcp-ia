@@ -44,8 +44,12 @@ export function Setup({ initial, onStart, onHistory, onRecorder }: { initial: Se
             onChange={(e) => set('manikinRefCm', Number(e.target.value))} />
         </label>
         <label>
-          Longitud del maniquí, cabeza a cintura (cm)
-          <input type="number" step="0.5" min="0" value={s.manikinLengthCm || ''} onChange={(e) => set('manikinLengthCm', Number(e.target.value))} />
+          Longitud del maniquí, cabeza a base del torso (cm)
+          <input type="number" step="0.5" min="0" value={s.manikinLengthCm || ''} placeholder="74" onChange={(e) => set('manikinLengthCm', Number(e.target.value))} />
+        </label>
+        <label>
+          Lateral del tórax (axila) a esternón (cm)
+          <input type="number" step="0.5" min="0" value={s.manikinHalfWidthCm || ''} placeholder="20" onChange={(e) => set('manikinHalfWidthCm', Number(e.target.value))} />
         </label>
         <label>
           Antebrazo de reserva (cm)
