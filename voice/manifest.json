@@ -1,0 +1,127 @@
+{
+ "voice": "ef_dora",
+ "engine": "kokoro-v1.0",
+ "speed": 0.82,
+ "phrases": {
+  "responsiveness": {
+   "file": "responsiveness.mp3",
+   "text": "Hola, soy de emergencias. Mantén la calma: estoy contigo, y vamos a hacerlo juntos. Tócale los hombros y háblale fuerte. Dime, ¿te responde?"
+  },
+  "reprompt": {
+   "file": "reprompt.mp3",
+   "text": "Tómate tu tiempo. Dime, ¿te responde?"
+  },
+  "responsiveness_demo": {
+   "file": "responsiveness_demo.mp3",
+   "text": "Sacúdele los hombros con un poco más de fuerza, sin miedo."
+  },
+  "airway": {
+   "file": "airway.mp3",
+   "text": "Muy bien. Ahora vamos a abrirle la vía aérea. Pon una mano en su frente y dos dedos bajo la barbilla, e inclina suavemente la cabeza hacia atrás."
+  },
+  "breathing_check": {
+   "file": "breathing_check.mp3",
+   "text": "Acerca tu oreja a su boca y mira su pecho unos segundos. Unas bocanadas sueltas cuentan como respiración anormal. Dime, ¿respira con normalidad?"
+  },
+  "airway_demo": {
+   "file": "airway_demo.mp3",
+   "text": "Inclina un poco más la cabeza hacia atrás. Lo estás haciendo bien."
+  },
+  "airway_timeout": {
+   "file": "airway_timeout.mp3",
+   "text": "Ante cualquier duda, mantén la calma: actuaremos como en una parada."
+  },
+  "call": {
+   "file": "call.mp3",
+   "text": "De acuerdo. Escúchame con calma. Está en parada cardiorrespiratoria. Pero yo estoy contigo, y te voy a guiar en todo momento. La ambulancia ya va de camino."
+  },
+  "hands_intro": {
+   "file": "hands_intro.mp3",
+   "text": "Coloca el talón de una mano en el centro del pecho y la otra encima. Brazos rectos. Empuja fuerte, siguiendo el ritmo del pitido. Vamos, empieza ahora."
+  },
+  "ventilations": {
+   "file": "ventilations.mp3",
+   "text": "Ahora dale dos ventilaciones, con calma. Después vuelve a comprimir."
+  },
+  "resume_vent": {
+   "file": "resume_vent.mp3",
+   "text": "Muy bien, vuelve a las compresiones."
+  },
+  "responsive": {
+   "file": "responsive.mp3",
+   "text": "Muy bien, eso es buena señal. La ayuda va de camino. Quédate a su lado, háblale y vigila que siga respondiendo."
+  },
+  "breathing": {
+   "file": "breathing.mp3",
+   "text": "Bien. Ponle de lado, con cuidado, y vigila que siga respirando. Si deja de respirar, dímelo enseguida."
+  },
+  "aed": {
+   "file": "aed.mp3",
+   "text": "Perfecto. Enciende el desfibrilador y sigue sus instrucciones con calma. Cuando te lo diga, que nadie le toque."
+  },
+  "resume": {
+   "file": "resume.mp3",
+   "text": "Muy bien. Sigue comprimiendo, lo estás haciendo genial."
+  },
+  "switch": {
+   "file": "switch.mp3",
+   "text": "Llevas un buen rato. Si hay alguien más, podéis turnaros sin dejar de comprimir."
+  },
+  "end": {
+   "file": "end.mp3",
+   "text": "Has terminado. Lo has hecho muy bien. Gracias por tu ayuda."
+  },
+  "pause": {
+   "file": "pause.mp3",
+   "text": "Sigue comprimiendo, no pares. Sigue el ritmo del pitido."
+  },
+  "noTracking": {
+   "file": "noTracking.mp3",
+   "text": "No consigo verte bien. Ponte de lado a la cámara, por favor."
+  },
+  "hands": {
+   "file": "hands.mp3",
+   "text": "Coloca las manos un poco más en el centro del pecho."
+  },
+  "slow": {
+   "file": "slow.mp3",
+   "text": "Un poco más rápido, al ritmo del pitido."
+  },
+  "fast": {
+   "file": "fast.mp3",
+   "text": "Un poco más despacio, sigue el pitido con calma."
+  },
+  "shallow": {
+   "file": "shallow.mp3",
+   "text": "Empuja un poco más fuerte, tú puedes."
+  },
+  "deep": {
+   "file": "deep.mp3",
+   "text": "Un poco menos fuerte."
+  },
+  "arms": {
+   "file": "arms.mp3",
+   "text": "Mantén los brazos rectos."
+  },
+  "shoulders": {
+   "file": "shoulders.mp3",
+   "text": "Pon los hombros justo encima de las manos."
+  },
+  "recoil": {
+   "file": "recoil.mp3",
+   "text": "Deja que el pecho suba del todo entre cada compresión."
+  },
+  "praise_0": {
+   "file": "praise_0.mp3",
+   "text": "Lo estás haciendo muy bien, sigue así."
+  },
+  "praise_1": {
+   "file": "praise_1.mp3",
+   "text": "Perfecto, ese es el ritmo."
+  },
+  "praise_2": {
+   "file": "praise_2.mp3",
+   "text": "Muy bien. Ánimo, la ayuda está en camino."
+  }
+ }
+}
